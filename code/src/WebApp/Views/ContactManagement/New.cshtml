@@ -1,0 +1,45 @@
+﻿@model WebApp.ViewModels.ContactManagementNewViewModel
+@{
+    ViewData["Title"] = "Register Contact";
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
+
+<h3 id="PageTitle">Contact Management - register Contact</h3>
+
+<form asp-controller="ContactManagement" asp-action="Register" method="post">
+    <div class="form-group">
+        <label asp-for="Contact.Name"></label>
+        <input asp-for="Contact.Name" type="text" class="form-control" />
+        <span asp-validation-for="Contact.Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Contact.Address"></label>
+        <input asp-for="Contact.Address" type="text" class="form-control" />
+        <span asp-validation-for="Contact.Address" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Contact.PostalCode"></label>
+        <input asp-for="Contact.PostalCode" type="text" class="form-control" />
+        <span asp-validation-for="Contact.PostalCode" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Contact.City"></label>
+        <input asp-for="Contact.City" type="text" class="form-control" />
+        <span asp-validation-for="Contact.City" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Contact.TelephoneNumber"></label>
+        <input asp-for="Contact.TelephoneNumber" type="text" class="form-control" />
+        <span asp-validation-for="Contact.TelephoneNumber" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Contact.EmailAddress"></label>
+        <input asp-for="Contact.EmailAddress" type="text" class="form-control" />
+        <span asp-validation-for="Contact.EmailAddress" class="text-danger"></span>
+    </div>
+    <span><button id="SubmitButton" type="submit" class="btn btn-default">Register</button></span>
+    <span><a id="CancelButton" asp-action="Index" asp-controller="ContactManagement" class="btn btn-default">Cancel</a></span>
+</form>

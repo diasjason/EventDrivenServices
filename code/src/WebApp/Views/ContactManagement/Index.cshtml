@@ -1,0 +1,30 @@
+﻿@model WebApp.ViewModels.ContactManagementViewModel
+@{
+    ViewData["Title"] = "Contact Overview";
+}
+<h3 id="PageTitle">Contact Management - overview</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>City</th>
+            <th>Emailaddress</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Contact in Model.Contacts)
+        {
+            <tr class="clickable" onclick="location.href = '@Url.Action("Details", "ContactManagement", new { id = Contact.ContactId })'">
+                <td>@Contact.Name</td>
+                <td>@Contact.Address</td>
+                <td>@Contact.City</td>
+                <td>@Contact.EmailAddress</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a id="RegisterContactButton" asp-action="New" asp-controller="ContactManagement" class="btn btn-default">Register Contact</a>
+
+

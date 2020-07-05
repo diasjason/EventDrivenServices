@@ -1,0 +1,44 @@
+﻿@model WebApp.ViewModels.ContactManagementDetailsViewModel
+@{
+    ViewData["Title"] = "Contact Details";
+}
+<h3 id="PageTitle">Contact Management - details</h3>
+
+<table class="table">
+    <tbody>
+        <tr>
+            <td width="150">Name :</td>
+            <td><b>@Model.Contact.Name</b></td>
+        </tr>
+        <tr>
+            <td width="150">Address :</td>
+            <td><b>@Model.Contact.Address</b></td>
+        </tr>
+        <tr>
+            <td width="150">City :</td>
+            <td><b>@Model.Contact.City</b></td>
+        </tr>
+        <tr>
+            <td width="150">Postalcode :</td>
+            <td><b>@Model.Contact.PostalCode</b></td>
+        </tr>
+        <tr>
+            <td width="150">Telephonenumber :</td>
+            <td><b>@Model.Contact.TelephoneNumber</b></td>
+        </tr>
+        <tr>
+            <td width="150">Emailaddress :</td>
+            <td><b>@Model.Contact.EmailAddress</b></td>
+        </tr>
+        @if (Model.Contact.LoyaltyLevel.HasValue)
+        {
+            string imagePath = $"/images/{Model.Contact.LoyaltyLevel}.png";
+            <tr>
+                <td width="150">LoyaltyLevel :</td>
+                <td><img src="@imagePath" /></td>
+            </tr>        
+        }
+    </tbody>
+</table>
+<span><a id="BackButton" asp-action="Index" asp-controller="ContactManagement" class="btn btn-default">Back</a></span>
+

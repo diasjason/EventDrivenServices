@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "DealEventHandler": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

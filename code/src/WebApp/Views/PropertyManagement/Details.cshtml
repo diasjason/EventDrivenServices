@@ -1,0 +1,36 @@
+﻿@model WebApp.ViewModels.PropertyManagementDetailsViewModel
+@{
+    ViewData["Title"] = "Property Details";
+}
+<h3 id="PageTitle">Property Management - details</h3>
+
+<table class="table">
+    <tbody>
+        <tr>
+            <td width="150">Name :</td>
+            <td><b>@Model.Property.Name</b></td>
+        </tr>
+        <tr>
+            <td width="150">Address :</td>
+            <td><b>@Model.Property.Address</b></td>
+        </tr>
+        <tr>
+            <td width="150">City :</td>
+            <td><b>@Model.Property.City</b></td>
+        </tr>
+        <tr>
+            <td width="150">Postalcode :</td>
+            <td><b>@Model.Property.PostalCode</b></td>
+        </tr>
+        <tr>
+            <td width="150">Building Size :</td>
+            <td><b>@Model.Property.BldgSize</b></td>
+        </tr>
+        <tr>
+            <td width="150">Status :</td>
+            <td><b>@Model.Property.Status</b></td>
+        </tr>
+    </tbody>
+</table>
+<span><a id="BackButton" asp-action="Index" asp-controller="PropertyManagement" class="btn btn-default">Back</a></span>
+

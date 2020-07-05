@@ -1,0 +1,45 @@
+﻿@model WebApp.ViewModels.PropertyManagementNewViewModel
+@{
+    ViewData["Title"] = "Register Property";
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
+
+<h3 id="PageTitle">Property Management - register Property</h3>
+
+<form asp-controller="PropertyManagement" asp-action="Register" method="post">
+    <div class="form-group">
+        <label asp-for="Property.Name"></label>
+        <input asp-for="Property.Name" type="text" class="form-control" />
+        <span asp-validation-for="Property.Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Property.Address"></label>
+        <input asp-for="Property.Address" type="text" class="form-control" />
+        <span asp-validation-for="Property.Address" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Property.PostalCode"></label>
+        <input asp-for="Property.PostalCode" type="text" class="form-control" />
+        <span asp-validation-for="Property.PostalCode" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Property.City"></label>
+        <input asp-for="Property.City" type="text" class="form-control" />
+        <span asp-validation-for="Property.City" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Property.BldgSize"></label>
+        <input asp-for="Property.BldgSize" type="text" class="form-control" />
+        <span asp-validation-for="Property.BldgSize" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Property.Status"></label>
+        <input asp-for="Property.Status" type="text" class="form-control" />
+        <span asp-validation-for="Property.Status" class="text-danger"></span>
+    </div>
+    <span><button id="SubmitButton" type="submit" class="btn btn-default">Register</button></span>
+    <span><a id="CancelButton" asp-action="Index" asp-controller="PropertyManagement" class="btn btn-default">Cancel</a></span>
+</form>

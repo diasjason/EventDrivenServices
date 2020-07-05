@@ -1,0 +1,32 @@
+﻿@model WebApp.ViewModels.PropertyManagementViewModel
+@{
+    ViewData["Title"] = "Property Overview";
+}
+<h3 id="PageTitle">Property Management - overview</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>City</th>
+            <th>BldgSize</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Property in Model.Propertys)
+        {
+            <tr class="clickable" onclick="location.href = '@Url.Action("Details", "PropertyManagement", new { id = Property.PropertyId })'">
+                <td>@Property.Name</td>
+                <td>@Property.Address</td>
+                <td>@Property.City</td>
+                <td>@Property.BldgSize</td>
+                <td>@Property.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a id="RegisterPropertyButton" asp-action="New" asp-controller="PropertyManagement" class="btn btn-default">Register Property</a>
+
+

@@ -1,0 +1,30 @@
+﻿@model WebApp.ViewModels.DealManagementViewModel
+@{
+    ViewData["Title"] = "Deal Overview";
+}
+<h3 id="PageTitle">Deal Management - overview</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Close Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Deal in Model.Deals)
+        {
+            <tr class="clickable" onclick="location.href = '@Url.Action("Details", "DealManagement", new { dealId = Deal.DealId })'">
+                <td>@Deal.Name</td>
+                <td>@Deal.Amount</td>
+                <td>@Deal.CloseDate</td>
+                <td>@Deal.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a id="RegisterDealButton" asp-action="New" asp-controller="DealManagement" class="btn btn-default">Register Deal</a>
+
+

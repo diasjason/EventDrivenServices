@@ -1,0 +1,36 @@
+﻿@model WebApp.ViewModels.DealManagementNewViewModel
+
+@{
+    ViewData["Title"] = "New";
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+<h3 id="PageTitle">Deal Management - register Deal</h3>
+
+<form asp-controller="DealManagement" asp-action="Register" method="post">
+    <div class="form-group">
+        <label asp-for="Deal.Name"></label>
+        <input asp-for="Deal.Name" type="text" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Deal.Amount"></label>
+        <input asp-for="Deal.Amount" type="text" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Deal.CloseDate"></label>
+        <input asp-for="Deal.CloseDate" type="text" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Deal.ContactId"></label>
+        <select asp-for="SelectedContactId" asp-items="Model.Contacts" class="form-control"></select>
+    </div>    
+    <div class="form-group">
+        <label asp-for="Deal.PropertyId"></label>
+        <select asp-for="SelectedPropertyId" asp-items="Model.Properties" class="form-control"></select>
+    </div>
+    <span><button id="SubmitButton" type="submit" class="btn btn-default">Register</button></span>
+    <span><a id="CancelButton" asp-action="Index" asp-controller="DealManagement" class="btn btn-default">Cancel</a></span>
+</form>

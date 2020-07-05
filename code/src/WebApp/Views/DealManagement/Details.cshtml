@@ -1,0 +1,35 @@
+﻿@model WebApp.ViewModels.DealManagementDetailsViewModel
+@{
+    ViewData["Title"] = "Deal Details";
+}
+
+<h3 id="PageTitle">Deal Management - details</h3>
+
+<table class="table">
+    <tbody>
+        <tr>
+            <td width="150">Name :</td>
+            <td><b>@Model.Deal.Name</b></td>
+        </tr>
+        <tr>
+            <td width="150">Amount :</td>
+            <td><b>@Model.Deal.Amount</b></td>
+        </tr>
+        <tr>
+            <td width="150">CloseDate :</td>
+            <td><b>@Model.Deal.CloseDate</b></td>
+        </tr>        
+        <tr>
+            <td width="150">Contact :</td>
+            <td><b><a href='@Url.Action("Details", "ContactManagement", new { id = Model.Deal.ContactId })'>@Model.Contact</a></b></td>
+        </tr>
+        <tr>
+            <td width="150">Property :</td>
+            <td><b><a href='@Url.Action("Details", "PropertyManagement", new { id = Model.Deal.PropertyId })'>@Model.Property</a></b></td>
+        </tr>
+    </tbody>
+</table>
+<span><a id="BackButton" asp-action="Index" asp-controller="DealManagement" class="btn btn-default">Back</a></span>
+
+
+
