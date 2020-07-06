@@ -1,4 +1,4 @@
-# EventDrivenServices
+# Demo: EventDrivenServices
 
 docker-compose up
 
